@@ -2116,58 +2116,105 @@
         rafId = requestAnimationFrame(tick);
       }
 
-      // Detecta cliques nos cards, botões ou selos "★ Mais procurada" de Nano-Cerâmica e PS-8
-      function getTriggerTarget(target) {
-        if (!target || typeof target.closest !== 'function') return null;
+      // Controle de estado para só explodir na transição de não selecionado -> selecionado
+      const estavaSelecionado = new WeakMap();
+      const ps8JaExplodiuNoCiclo = new WeakMap();
 
-        // 1. Calculadora: botões de Nano-Cerâmica (Lat.+Traseiro / +Para-brisa) ou seu container/selo
-        const nanoCalcBtn = target.closest('.film-choice[data-film="Nano-Cerâmica"]');
-        if (nanoCalcBtn) return nanoCalcBtn;
-
-        const nanoCalcCard = target.closest('#filmMatrix > div');
-        if (nanoCalcCard && nanoCalcCard.textContent && nanoCalcCard.textContent.includes('Nano-Cerâmica')) {
-          return nanoCalcCard;
-        }
-
-        // 2. Calculadora: botão PS-8 e seu selo
-        const ps8CalcBtn = target.closest('[data-group="security"] .option-pill[data-value="PS-8"]');
-        if (ps8CalcBtn) return ps8CalcBtn;
-
-        // 3. Catálogo (#entenda-peliculas): card Nano-Cerâmica ou bloco/selo PS-8
-        const catalogGrid = target.closest('#entenda-peliculas');
-        if (catalogGrid) {
-          const textEl = target.closest('div, a, span, h3, p');
-          if (textEl) {
-            const cardText = textEl.textContent || '';
-            if (
-              textEl.matches('[onclick*="nanoceramica"], [onclick*="ps8"]') ||
-              (cardText.includes('★ Mais procurada') && (cardText.includes('Nano-Cerâmica') || cardText.includes('PS-8')))
-            ) {
-              return textEl;
-            }
-          }
-        }
-
-        return null;
+      function estaSelecionado(el) {
+        return Boolean(el && el.classList && el.classList.contains('selected'));
       }
 
-      document.addEventListener('click', (event) => {
-        const trigger = getTriggerTarget(event.target);
-        if (!trigger) return;
+      // 1. Registra o estado ANTES do clique (pointerdown dispara antes do handler de clique da calculadora)
+      document.addEventListener(
+        'pointerdown',
+        (event) => {
+          const target = event.target;
+          if (!target || typeof target.closest !== 'function') return;
 
+          const nanoBtn = target.closest('.film-choice[data-film="Nano-Cerâmica"]');
+          if (nanoBtn) {
+            estavaSelecionado.set(nanoBtn, estaSelecionado(nanoBtn));
+            return;
+          }
+
+          const ps8Btn = target.closest('[data-group="security"] .option-pill[data-value="PS-8"]');
+          if (ps8Btn) {
+            estavaSelecionado.set(ps8Btn, estaSelecionado(ps8Btn));
+          }
+        },
+        { capture: true }
+      );
+
+      // 2. Avalia o clique na ordem: Tipo de Filme -> Película de Segurança -> Catálogo/Selo
+      function dispararSePermitido(event) {
+        const target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        // 1º: Calculadora — Nano-Cerâmica (Lat.+Traseiro / +Para-brisa)
+        const nanoCalcBtn = target.closest('.film-choice[data-film="Nano-Cerâmica"]');
+        if (nanoCalcBtn) {
+          const antes = estavaSelecionado.get(nanoCalcBtn) ?? false;
+          requestAnimationFrame(() => {
+            const agora = estaSelecionado(nanoCalcBtn);
+            // Só explode se acabou de selecionar (não ao desmarcar)
+            if (!antes && agora) {
+              dispararNaPosicao(event, nanoCalcBtn);
+            }
+          });
+          return;
+        }
+
+        // 2º: Calculadora — PS-8 (Película de Segurança)
+        const ps8CalcBtn = target.closest('[data-group="security"] .option-pill[data-value="PS-8"]');
+        if (ps8CalcBtn) {
+          const antes = estavaSelecionado.get(ps8CalcBtn) ?? false;
+          requestAnimationFrame(() => {
+            const agora = estaSelecionado(ps8CalcBtn);
+            if (!agora) {
+              // Se desmarcou, libera para explodir no próximo ciclo
+              ps8JaExplodiuNoCiclo.set(ps8CalcBtn, false);
+              return;
+            }
+            // Só explode na primeira ativação do ciclo
+            if (!antes && !ps8JaExplodiuNoCiclo.get(ps8CalcBtn)) {
+              ps8JaExplodiuNoCiclo.set(ps8CalcBtn, true);
+              dispararNaPosicao(event, ps8CalcBtn);
+            }
+          });
+          return;
+        }
+
+        // Se o usuário selecionou outra película de segurança (Nenhuma, PS-4, PS-12, PS-16), reseta o ciclo do PS-8
+        const outroSegBtn = target.closest('[data-group="security"] .option-pill');
+        if (outroSegBtn && outroSegBtn.dataset.value !== 'PS-8') {
+          const ps8Btn = document.querySelector('[data-group="security"] .option-pill[data-value="PS-8"]');
+          if (ps8Btn) ps8JaExplodiuNoCiclo.set(ps8Btn, false);
+          return;
+        }
+
+        // 3º: Catálogo (#entenda-peliculas) — atalhos de Nano-Cerâmica ou PS-8
+        const catalogTrigger = target.closest('#entenda-peliculas [onclick*="nanoceramica"], #entenda-peliculas [onclick*="ps8"]');
+        if (catalogTrigger) {
+          dispararNaPosicao(event, catalogTrigger);
+        }
+      }
+
+      function dispararNaPosicao(event, el) {
         let x = event.clientX;
         let y = event.clientY;
 
-        // Ativação via teclado (Enter/Space costuma gerar clientX/clientY = 0)
         if (!x && !y) {
-          const rect = trigger.getBoundingClientRect();
+          const rect = el.getBoundingClientRect();
           x = rect.left + rect.width / 2;
           y = rect.top + rect.height / 2;
         }
 
         launchConfettiShower(x, y);
-      });
+      }
+
+      document.addEventListener('click', dispararSePermitido);
     })();
   </script>
 </body>
 </html>
+```[cite: 1]
