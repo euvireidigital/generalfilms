@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General Films | Insulfilm Automotivo de Alta Performance</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              amber: '#f59e0b',
+              gold: '#fbbf24',
+              dark: '#070709',
+              card: '#111115',
+              border: '#22222a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #070709;
+      color: #f4f4f6;
+      overflow-x: hidden;
+    }
+
+    /* 1. Hero 100vh */
+    .hero-viewport {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 640px;
+      overflow: hidden;
+      background-color: #0c0d10;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 62% 58%, rgba(63, 68, 78, 0.55) 0%, rgba(24, 26, 32, 0.85) 52%, rgba(7, 7, 9, 1) 100%),
+        linear-gradient(125deg, #0b0c10 0%, #1c1f26 42%, #111318 68%, #070709 100%);
+    }
+
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 58%;
+      user-select: none;
+      pointer-events: none;
+      filter: contrast(1.04) brightness(1.01);
+      z-index: 1;
+    }
+
+    /* Vinheta ambiente sutil */
+    .hero-ambient-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7, 7, 9, 0.42) 0%, rgba(7, 7, 9, 0.08) 28%, rgba(7, 7, 9, 0.16) 64%, rgba(7, 7, 9, 0.78) 100%),
+        radial-gradient(circle at 75% 45%, transparent 35%, rgba(7, 7, 9, 0.4) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Bloco superior transparente da Hero (sem caixa, borda ou blur) */
+    .hero-top-card {
+      background-color: transparent;
+      border: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.88), 0 1px 4px rgba(0, 0, 0, 0.92);
+    }
+
+    /* Container das 4 faixas verticais comparativas (G5, G20, G35, G70) */
+    .tint-strips-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(10px, 2.2vw, 34px);
+      padding: 0 clamp(14px, 3.6vw, 56px);
+      pointer-events: none;
+    }
+
+    .tint-strip {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform: translateY(104%);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      overflow: hidden;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Cascata ao subir */
+    .tint-strips-stage.is-raised .tint-strip:nth-child(1) {
+      transform: translateY(0%);
+      transition-delay: 0ms;
+    }
+    .tint-strips-stage.is-raised .tint-strip:nth-child(2) {
+      transform: translateY(0%);
+      transition-delay: 75ms;
+    }
+    .tint-strips-stage.is-raised .tint-strip:nth-child(3) {
+      transform: translateY(0%);
+      transition-delay: 150ms;
+    }
+    .tint-strips-stage.is-raised .tint-strip:nth-child(4) {
+      transform: translateY(0%);
+      transition-delay: 225ms;
+    }
+
+    /* Cascata inversa ao descer */
+    .tint-strips-stage:not(.is-raised) .tint-strip:nth-child(1) {
+      transition-delay: 195ms;
+    }
+    .tint-strips-stage:not(.is-raised) .tint-strip:nth-child(2) {
+      transition-delay: 130ms;
+    }
+    .tint-strips-stage:not(.is-raised) .tint-strip:nth-child(3) {
+      transition-delay: 65ms;
+    }
+    .tint-strips-stage:not(.is-raised) .tint-strip:nth-child(4) {
+      transition-delay: 0ms;
+    }
+
+    /* Camada multiply para preservar detalhe do carro por trás de cada película */
+    .tint-strip-film {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: multiply;
+    }
+
+    /* Camada sutil de brilho/reflexo de película automotiva */
+    .tint-strip-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 48%, rgba(0, 0, 0, 0.16) 100%);
+    }
+
+    /* Níveis de transparência gradual (G5 -> G70) */
+    .tint-g5 .tint-strip-film { background-color: rgba(10, 18, 14, 0.90); }
+    .tint-g5 { background-color: rgba(8, 13, 11, 0.42); }
+
+    .tint-g20 .tint-strip-film { background-color: rgba(18, 30, 24, 0.74); }
+    .tint-g20 { background-color: rgba(14, 22, 18, 0.28); }
+
+    .tint-g35 .tint-strip-film { background-color: rgba(30, 46, 38, 0.56); }
+    .tint-g35 { background-color: rgba(24, 34, 29, 0.18); }
+
+    .tint-g70 .tint-strip-film { background-color: rgba(66, 82, 74, 0.24); }
+    .tint-g70 { background-color: rgba(225, 234, 230, 0.08); }
+
+    /* Etiqueta vertical posicionada bem abaixo do cabeçalho */
+    .tint-strip-label {
+      position: absolute;
+      top: 66%;
+      left: 50%;
+      z-index: 3;
+      writing-mode: vertical-rl;
+      transform: translate(-50%, -50%) rotate(180deg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      line-height: 1;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      opacity: 0.5;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      background: transparent;
+      border: none;
+      padding: 0;
+      white-space: nowrap;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Interruptor de comando no canto inferior direito */
+    .window-switch-panel {
+      background: linear-gradient(145deg, rgba(16, 17, 22, 0.92), rgba(8, 9, 12, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .window-rocker-btn {
+      position: relative;
+      width: 54px;
+      height: 76px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #27272f 0%, #141418 52%, #1e1e25 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.65),
+        inset 0 2px 3px rgba(255, 255, 255, 0.12),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.8);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .window-rocker-btn:hover {
+      border-color: rgba(245, 158, 11, 0.65);
+    }
+
+    .window-rocker-btn:active {
+      transform: scale(0.95);
+    }
+
+    .window-rocker-btn.is-active {
+      border-color: rgba(245, 158, 11, 0.85);
+      box-shadow:
+        0 0 22px rgba(245, 158, 11, 0.26),
+        inset 0 2px 4px rgba(245, 158, 11, 0.25),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Barra inferior unificada da Hero */
+    .hero-bottom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      z-index: 20;
+    }
+
+    @media (min-width: 640px) {
+      .hero-bottom-bar {
+        bottom: 32px;
+      }
+    }
+
+    /* Parallax & hover reveal das seções seguintes */
+    .parallax-bg {
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    .benefit-card .benefit-reveal {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.35s ease, opacity 0.3s ease, margin-top 0.35s ease;
+      margin-top: 0;
+    }
+
+    .benefit-card .benefit-reveal-inner {
+      overflow: hidden;
+    }
+
+    .benefit-card:hover .benefit-reveal,
+    .benefit-card:focus-within .benefit-reveal,
+    .benefit-card.is-open .benefit-reveal {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 0.7rem;
+    }
+
+    .option-pill {
+      transition: all 0.2s ease;
+    }
+
+    .option-pill.selected {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.08));
+      border-color: #f59e0b;
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45);
+    }
+
+    .option-pill:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    @media (max-width: 640px) {
+      .tint-strips-stage {
+        gap: 8px;
+        padding: 0 10px;
+      }
+      .tint-strip-label {
+        top: 63%;
+        font-size: clamp(2.2rem, 10vw, 3.6rem);
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- =========================================================
+       1. HERO SECTION (100VH) — SEM NAVBAR — COMPARADOR G5 / G20 / G35 / G70
+  ========================================================== -->
+  <section class="hero-viewport" aria-label="General Films — Comparador de Películas Automotivas">
+    <!-- Foto principal do veículo (ativos locais com fallback visual seguro) -->
+    <img
+      id="heroVehicleImg"
+      src="2.webp"
+      onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='carro.webp';}else{this.onerror=null;this.style.display='none';}"
+      alt="Veículo em demonstração de películas automotivas General Films"
+      class="hero-bg-photo"
+    />
+
+    <!-- Vinheta ambiente sutil -->
+    <div class="hero-ambient-vignette"></div>
+
+    <!-- 4 Faixas Verticais Comparativas (G5, G20, G35, G70) -->
+    <div id="tintStripsStage" class="tint-strips-stage" aria-hidden="true">
+      <div class="tint-strip tint-g5">
+        <div class="tint-strip-film"></div>
+        <div class="tint-strip-sheen"></div>
+        <span class="tint-strip-label">G5</span>
+      </div>
+
+      <div class="tint-strip tint-g20">
+        <div class="tint-strip-film"></div>
+        <div class="tint-strip-sheen"></div>
+        <span class="tint-strip-label">G20</span>
+      </div>
+
+      <div class="tint-strip tint-g35">
+        <div class="tint-strip-film"></div>
+        <div class="tint-strip-sheen"></div>
+        <span class="tint-strip-label">G35</span>
+      </div>
+
+      <div class="tint-strip tint-g70">
+        <div class="tint-strip-film"></div>
+        <div class="tint-strip-sheen"></div>
+        <span class="tint-strip-label">G70</span>
+      </div>
+    </div>
+
+    <!-- Cabeçalho Transparente e Centralizado da Hero -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-1 sm:pt-2 flex justify-center pointer-events-none">
+      <div class="hero-top-card pointer-events-auto -mt-1 sm:-mt-2 -translate-y-1 sm:-translate-y-2 py-2 sm:py-2.5 px-4 sm:px-6 max-w-4xl w-full flex flex-col items-center text-center gap-1">
+        <img
+          src="logo.webp"
+          alt="General Films"
+          class="h-32 sm:h-44 md:h-[205px] w-auto max-w-[576px] object-contain rounded-md mix-blend-lighten select-none"
+          onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='1_2.webp';}else{this.onerror=null;this.style.display='none';if(this.nextElementSibling){this.nextElementSibling.style.display='block';}}"
+        />
+        <!-- Fallback SVG inline nítido para a logomarca General Films -->
+        <div style="display:none;" class="flex items-center justify-center py-1 select-none" aria-label="General Films">
+          <svg class="h-[90px] sm:h-[102px] md:h-32 w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.8)]" viewBox="0 0 380 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="6" width="66" height="66" rx="14" fill="#111115" stroke="#f59e0b" stroke-width="4"/>
+            <path d="M51 28H27V50H50V40H39" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="86" y="42" fill="#FFFFFF" font-family="Space Grotesk, Inter, sans-serif" font-size="34" font-weight="700" letter-spacing="2">GENERAL</text>
+            <text x="88" y="66" fill="#f59e0b" font-family="Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="9">FILMS</text>
+          </svg>
+        </div>
+
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_3px_18px_rgba(0,0,0,0.88),0_1px_4px_rgba(0,0,0,0.92)]">
+          Proteção térmica, privacidade e estética impecável no seu carro.
+        </h1>
+        <p class="text-[11px] sm:text-sm text-zinc-200 leading-snug max-w-2xl">
+          Películas de controle solar, Nano-Cerâmica e antivandalismo com acabamento de fábrica e bloqueio UV de até 99% (com laudo).
+        </p>
+      </div>
+    </div>
+
+    <!-- Barra Inferior Unificada: CTAs à esquerda + Controle Comparador à direita -->
+    <div class="hero-bottom-bar max-w-7xl mx-auto px-4 sm:px-6 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pointer-events-none">
+      <!-- Botões de Ação -->
+      <div class="pointer-events-auto flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
+        <a
+          href="#calculadora"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/25 transition-all duration-200 whitespace-nowrap"
+        >
+          Simular Valor
+        </a>
+
+        <a
+          href="#entenda-peliculas"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-zinc-950/80 hover:bg-zinc-900 border border-white/15 backdrop-blur-md text-white font-semibold text-xs sm:text-sm transition-all duration-200 whitespace-nowrap"
+        >
+          Entenda cada Película
+        </a>
+      </div>
+
+      <!-- Painel Comparador (Rocker Switch) -->
+      <div class="window-switch-panel pointer-events-auto self-end sm:self-auto rounded-2xl px-4 py-3 flex items-center gap-3.5">
+        <div class="text-right">
+          <span id="switchBadgeText" class="block text-[10px] font-bold uppercase tracking-[0.16em] text-amber-400">
+            Visão exterior do veículo
+          </span>
+          <span id="switchActionTitle" class="block font-display text-sm sm:text-base font-bold text-white leading-tight mt-0.5">
+            Subir Películas (G5 a G70)
+          </span>
+          <span id="switchActionSub" class="block text-[11px] text-zinc-400 mt-0.5">
+            Toque para comparar os 4 níveis
+          </span>
+        </div>
+
+        <button
+          id="tintToggleBtn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Subir ou abaixar faixas comparativas de películas G5, G20, G35 e G70"
+          class="window-rocker-btn flex flex-col items-center justify-between py-2.5 px-2 select-none"
+        >
+          <span class="flex flex-col items-center gap-0.5">
+            <span id="ledUp" class="w-2 h-2 rounded-full bg-zinc-600 transition-all duration-300"></span>
+            <svg id="arrowUpIcon" class="w-4 h-4 text-zinc-500 transition-colors duration-200" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </span>
+
+          <span class="w-6 h-[1px] bg-white/15"></span>
+
+          <span class="flex flex-col items-center gap-0.5">
+            <svg id="arrowDownIcon" class="w-4 h-4 text-amber-400 transition-colors duration-200" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+            <span id="ledDown" class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b] transition-all duration-300"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. SEÇÃO DE RECADO EM DESTAQUE (#recados — 1 IMAGEM + LIGHTBOX)
+  ========================================================== -->
+  <section id="recados" class="relative py-7 sm:py-9 border-t border-white/10 bg-[#0a0a0e]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-4 sm:mb-5">
+        <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-400">Avisos &amp; Comunicados</span>
+        <h2 class="mt-1 font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Destaques da General Films
+        </h2>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <button
+          id="recadoOpenBtn"
+          type="button"
+          aria-label="Ampliar imagem de recado da General Films"
+          class="group relative block w-full overflow-hidden rounded-2xl bg-zinc-900/90 border border-white/10 hover:border-amber-400/50 transition-all duration-300 shadow-2xl cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <img
+            id="recadoThumbImg"
+            src="recado.webp"
+            onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='recado.jpg';}"
+            alt="Comunicado e destaque oficial General Films"
+            class="w-full h-auto max-h-[520px] object-contain mx-auto transition-transform duration-500 group-hover:scale-[1.015]"
+          />
+          <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-950/80 border border-white/15 backdrop-blur-md text-[11px] font-semibold text-white">
+            Clique para ampliar
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal / Lightbox em tela cheia para a imagem do recado -->
+  <div
+    id="recadoLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visualização ampliada do comunicado General Films"
+    class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+  >
+    <button
+      id="recadoCloseBtn"
+      type="button"
+      aria-label="Fechar imagem ampliada"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-zinc-900/90 hover:bg-amber-500 text-white hover:text-zinc-950 border border-white/20 flex items-center justify-center text-2xl font-bold leading-none transition-colors cursor-pointer"
+    >
+      &times;
+    </button>
+    <img
+      id="recadoModalImg"
+      src="recado.webp"
+      alt="Comunicado ampliado General Films"
+      class="max-w-full max-h-[90vh] w-auto h-auto rounded-xl shadow-2xl object-contain"
+    />
+  </div>
+
+  <!-- =========================================================
+       3. BENEFÍCIOS (#beneficios — "Por que escolher a General Films")
+  ========================================================== -->
+  <section id="beneficios" class="relative py-8 md:py-10 overflow-hidden border-t border-white/10">
+    <div
+      class="parallax-bg absolute inset-0 -top-24 -bottom-24 opacity-20 pointer-events-none bg-cover bg-center"
+      data-speed="0.16"
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#070709] via-[#070709]/92 to-[#070709] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl mb-4 sm:mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">Por que escolher a General Films</span>
+        <h2 class="mt-1.5 font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Tecnologia automotiva pensada para o seu conforto diário
+        </h2>
+        <p class="mt-1.5 text-sm text-zinc-400">
+          Passe o cursor ou toque nos quadros abaixo para descobrir os benefícios reais de cada aplicação.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
+        <!-- Card 1: Conforto Térmico Real -->
+        <div tabindex="0" class="benefit-card group rounded-2xl bg-zinc-900/80 border border-white/10 hover:border-amber-400/50 p-5 backdrop-blur-md transition-all duration-300 cursor-pointer">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3.5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364-1.414-1.414M7.05 7.05 5.636 5.636m12.728 0-1.414 1.414M7.05 16.95l-1.414 1.414M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+            </svg>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-white">Conforto Térmico Real</h3>
+            <span class="text-xs text-amber-400/80 group-hover:rotate-180 transition-transform">▾</span>
+          </div>
+          <div class="benefit-reveal">
+            <div class="benefit-reveal-inner">
+              <p class="text-sm text-zinc-300 leading-relaxed pt-1 border-t border-white/10">
+                Retenção de calor de até <strong class="text-amber-300">90% real</strong> na linha Nano-Cerâmica e até <strong class="text-white">60%</strong> no Nano-Carbono, reduzindo drasticamente o calor interno e aliviando o esforço do ar-condicionado.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Bloqueio UV 99% -->
+        <div tabindex="0" class="benefit-card group rounded-2xl bg-zinc-900/80 border border-white/10 hover:border-amber-400/50 p-5 backdrop-blur-md transition-all duration-300 cursor-pointer">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3.5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+            </svg>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-white">Bloqueio UV 99%</h3>
+            <span class="text-xs text-amber-400/80 group-hover:rotate-180 transition-transform">▾</span>
+          </div>
+          <div class="benefit-reveal">
+            <div class="benefit-reveal-inner">
+              <p class="text-sm text-zinc-300 leading-relaxed pt-1 border-t border-white/10">
+                Bloqueio de <strong class="text-amber-300">99% (com laudo)</strong> para Nano-Carbono e Nano-Cerâmica, protegendo a pele e o interior do carro. Proteção UV básica para as linhas Profissional e Carbon.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Privacidade & Visibilidade -->
+        <div tabindex="0" class="benefit-card group rounded-2xl bg-zinc-900/80 border border-white/10 hover:border-amber-400/50 p-5 backdrop-blur-md transition-all duration-300 cursor-pointer">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3.5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7Z"/>
+            </svg>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-white">Privacidade &amp; Visibilidade</h3>
+            <span class="text-xs text-amber-400/80 group-hover:rotate-180 transition-transform">▾</span>
+          </div>
+          <div class="benefit-reveal">
+            <div class="benefit-reveal-inner">
+              <p class="text-sm text-zinc-300 leading-relaxed pt-1 border-t border-white/10">
+                Alta discrição de fora para dentro mantendo nitidez óptica superior de dentro para fora, inclusive em condução noturna ou sob chuva.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Segurança Antivandalismo -->
+        <div tabindex="0" class="benefit-card group rounded-2xl bg-zinc-900/80 border border-white/10 hover:border-amber-400/50 p-5 backdrop-blur-md transition-all duration-300 cursor-pointer">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3.5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
+            </svg>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-white">Segurança Antivandalismo</h3>
+            <span class="text-xs text-amber-400/80 group-hover:rotate-180 transition-transform">▾</span>
+          </div>
+          <div class="benefit-reveal">
+            <div class="benefit-reveal-inner">
+              <p class="text-sm text-zinc-300 leading-relaxed pt-1 border-t border-white/10">
+                Películas estruturais de alta resistência mecânica que mantêm os estilhaços unidos em caso de impacto, aumentando a proteção contra furtos e acidentes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <a
+          href="https://wa.me/5511975122886?text=Ol%C3%A1%2C%20General%20Films!%20Quero%20saber%20qual%20pel%C3%ADcula%20%C3%A9%20ideal%20para%20o%20meu%20carro."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition-all"
+        >
+          Falar com Especialista no WhatsApp
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. ENTENDA CADA PELÍCULA (#entenda-peliculas — 5 MODELOS, SEM PREÇOS)
+  ========================================================== -->
+  <section id="entenda-peliculas" class="relative py-8 md:py-10 overflow-hidden border-t border-white/10 bg-[#0a0a0e]">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0e] via-[#0a0a0e]/95 to-[#0a0a0e] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4 sm:mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">Catálogo Técnico</span>
+          <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Entenda cada Película
+          </h2>
+        </div>
+        <p class="max-w-md text-xs sm:text-sm text-zinc-400">
+          5 soluções completas com transparência técnica e aplicação profissional.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        <!-- 1. Profissional (tintado) -->
+        <div class="rounded-2xl bg-zinc-900/85 border border-white/10 p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-white/10 text-zinc-300 text-[11px] font-semibold">Privacidade</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-white">Profissional <span class="text-sm font-normal text-zinc-400">(tintado)</span></h3>
+            <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+              Foco em privacidade e visual escuro com ótimo custo-benefício.
+            </p>
+            <ul class="mt-3 space-y-1 text-xs text-zinc-300">
+              <li>• Garantia: <strong class="text-white">1 ano</strong> (durab. até 3 anos)</li>
+              <li>• Calor: <strong class="text-white">~14%</strong></li>
+              <li>• UV: <strong class="text-white">Básico</strong></li>
+            </ul>
+            <div class="mt-3 pt-2.5 border-t border-white/10 text-xs text-zinc-400">
+              Disponível para <strong class="text-zinc-200">Lat. + traseiro</strong> e <strong class="text-zinc-200">Para-brisa</strong>.
+            </div>
+          </div>
+          <a
+            href="#calculadora"
+            onclick="return selecionarDoCatalogo('profissional')"
+            class="mt-4 w-full inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-zinc-950 text-white font-semibold text-xs transition-colors"
+          >
+            Cotar Profissional
+          </a>
+        </div>
+
+        <!-- 2. Carbon -->
+        <div class="rounded-2xl bg-zinc-900/85 border border-white/10 p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-white/10 text-zinc-300 text-[11px] font-semibold">Cor Mais Estável</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-white">Carbon</h3>
+            <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+              Acabamento elegante e excelente estabilidade de cor ao longo dos anos.
+            </p>
+            <ul class="mt-3 space-y-1 text-xs text-zinc-300">
+              <li>• Garantia: <strong class="text-white">10 anos</strong></li>
+              <li>• Calor: <strong class="text-white">~14%</strong></li>
+              <li>• UV: <strong class="text-white">Básico</strong></li>
+            </ul>
+            <div class="mt-3 pt-2.5 border-t border-white/10 text-xs text-zinc-400">
+              Disponível para <strong class="text-zinc-200">Lat. + traseiro</strong> e <strong class="text-zinc-200">Para-brisa</strong>.
+            </div>
+          </div>
+          <a
+            href="#calculadora"
+            onclick="return selecionarDoCatalogo('carbon')"
+            class="mt-4 w-full inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-zinc-950 text-white font-semibold text-xs transition-colors"
+          >
+            Cotar Carbon
+          </a>
+        </div>
+
+        <!-- 3. Nano-Carbono -->
+        <div class="rounded-2xl bg-zinc-900/85 border border-white/10 p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-white/10 text-zinc-300 text-[11px] font-semibold">Conforto Térmico</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-white">Nano-Carbono</h3>
+            <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+              Alta durabilidade com excelente equilíbrio entre redução de calor e proteção UV.
+            </p>
+            <ul class="mt-3 space-y-1 text-xs text-zinc-300">
+              <li>• Garantia: <strong class="text-white">15 anos</strong></li>
+              <li>• Calor: <strong class="text-white">até 60%</strong></li>
+              <li>• UV: <strong class="text-white">99% (com laudo)</strong></li>
+            </ul>
+            <div class="mt-3 pt-2.5 border-t border-white/10 text-xs text-zinc-400">
+              Disponível para <strong class="text-zinc-200">Lat. + traseiro</strong> e <strong class="text-zinc-200">Para-brisa</strong>.
+            </div>
+          </div>
+          <a
+            href="#calculadora"
+            onclick="return selecionarDoCatalogo('nanocarbono')"
+            class="mt-4 w-full inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-zinc-950 text-white font-semibold text-xs transition-colors"
+          >
+            Cotar Nano-Carbono
+          </a>
+        </div>
+
+        <!-- 4. Nano-Cerâmica (Mais Procurado — Destaque Visual Elevado, sem "IR") -->
+        <div class="relative rounded-2xl bg-gradient-to-b from-amber-500/20 via-zinc-900/95 to-zinc-950 border-2 border-amber-400 p-4 flex flex-col justify-between shadow-[0_0_35px_rgba(245,158,11,0.25)] ring-1 ring-amber-300/40 xl:-translate-y-1 transition-all duration-300">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-zinc-950 text-[10px] font-extrabold uppercase tracking-[0.14em] shadow-lg shadow-amber-500/35">
+              ★ Mais Procurado
+            </span>
+          </div>
+          <div class="pt-2">
+            <h3 class="mt-1.5 font-display text-xl font-bold text-white">Nano-Cerâmica</h3>
+            <p class="mt-1.5 text-xs text-zinc-200 leading-relaxed">
+              Máximo conforto térmico com suporte a G70 transparente para o para-brisa.
+            </p>
+            <ul class="mt-3 space-y-1 text-xs text-zinc-100">
+              <li>• Garantia: <strong class="text-amber-300">Vitalícia</strong></li>
+              <li>• Calor: <strong class="text-white">até 90% real</strong> (95–98% lab.)</li>
+              <li>• UV: <strong class="text-white">99% (com laudo)</strong></li>
+              <li>• Suporte a <strong class="text-white">G70 transparente</strong></li>
+            </ul>
+            <div class="mt-3 pt-2.5 border-t border-amber-400/25 text-xs text-zinc-300">
+              Disponível para <strong class="text-amber-300">Lat. + traseiro</strong> e <strong class="text-amber-300">Para-brisa</strong>.
+            </div>
+          </div>
+          <a
+            href="#calculadora"
+            onclick="return selecionarDoCatalogo('nanoceramica')"
+            class="mt-4 w-full inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-zinc-950 font-extrabold text-xs shadow-lg shadow-amber-500/25 transition-all"
+          >
+            Cotar Nano-Cerâmica
+          </a>
+        </div>
+
+        <!-- 5. Segurança (Antivandalismo) -->
+        <div class="rounded-2xl bg-zinc-900/85 border border-white/10 p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-white/10 text-zinc-300 text-[11px] font-semibold">Antivandalismo</span>
+            <h3 class="mt-3 font-display text-xl font-bold text-white">Segurança</h3>
+            <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">
+              Películas de alta resistência mecânica para proteção contra impactos e arrombamentos.
+            </p>
+            <div class="mt-3 pt-2.5 border-t border-white/10 text-xs space-y-2">
+              <div class="px-2 py-1.5 rounded-lg bg-white/[0.02]">
+                <span class="block text-zinc-200 font-semibold">PS-4</span>
+                <span class="block text-[11px] text-zinc-400 mt-0.5">Proteção básica.</span>
+              </div>
+              <div class="px-2.5 py-2 rounded-lg bg-amber-500/15 border border-amber-400/50 shadow-[0_0_16px_rgba(245,158,11,0.16)]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-amber-300 font-bold">PS-8</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-400 text-zinc-950 text-[9px] font-extrabold uppercase tracking-wider whitespace-nowrap">Mais Procurada</span>
+                </div>
+                <p class="text-[11px] text-zinc-200 leading-snug mt-1">
+                  Protege quem você ama — inclusive crianças no banco de trás — e dificulta arrombamentos para preservar seus pertences.
+                </p>
+              </div>
+              <div class="px-2 py-1.5 rounded-lg bg-white/[0.02]">
+                <span class="block text-zinc-200 font-semibold">PS-12</span>
+                <span class="block text-[11px] text-zinc-400 mt-0.5">Maior resistência para quem para na rua.</span>
+              </div>
+              <div class="px-2 py-1.5 rounded-lg bg-white/[0.02]">
+                <span class="block text-zinc-200 font-semibold">PS-16</span>
+                <span class="block text-[11px] text-zinc-400 mt-0.5">Máxima proteção e impacto.</span>
+              </div>
+            </div>
+            <p class="mt-2 text-[11px] text-zinc-400">PS-16 requer instalação aprox. de 1 dia.</p>
+          </div>
+          <a
+            href="#calculadora"
+            onclick="return selecionarDoCatalogo('ps8')"
+            class="mt-4 w-full inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-zinc-950 text-white font-semibold text-xs transition-colors"
+          >
+            Cotar Segurança
+          </a>
+        </div>
+      </div>
+
+      <!-- Nota Técnica Geral -->
+      <div class="mt-4 rounded-2xl bg-zinc-900/70 border border-white/10 px-4 py-2.5 text-xs text-zinc-300 text-center">
+        <strong class="text-amber-400">Observação:</strong> Laterais + traseiro = <strong>4 portas + vidro traseiro</strong>. <strong>Hatch, Sedan e SUV</strong> possuem o mesmo preço base. <strong>Vans, Kombis e Caminhões</strong> exigem orçamento personalizado.
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. CALCULADORA / ORÇAMENTO RÁPIDO (#calculadora)
+  ========================================================== -->
+  <section id="calculadora" class="relative py-8 md:py-10 overflow-hidden border-t border-white/10 bg-[#070709]">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#070709] via-[#070709]/95 to-[#070709] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-4 sm:mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">Orçamento Rápido</span>
+        <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Monte seu orçamento e envie direto para nossa equipe
+        </h2>
+        <p class="mt-1.5 text-sm text-zinc-400">
+          Configure as opções abaixo para calcular o valor exato com desconto no Pix e parcelamento no cartão.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Formulário de Seleção -->
+        <div class="lg:col-span-7 rounded-3xl bg-zinc-900/90 border border-white/10 p-5 sm:p-6 space-y-5 backdrop-blur-md">
+          <!-- Seu Nome -->
+          <div>
+            <label for="clientName" class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+              Seu Nome
+            </label>
+            <input
+              id="clientName"
+              type="text"
+              placeholder="Digite seu nome para personalizar o atendimento"
+              class="w-full rounded-xl bg-zinc-950/90 border border-white/15 focus:border-amber-400 focus:outline-none px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors"
+            />
+          </div>
+
+          <!-- Veículo e Ano -->
+          <div>
+            <label for="vehicleModelYear" class="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+              Veículo e Ano
+            </label>
+            <input
+              id="vehicleModelYear"
+              type="text"
+              placeholder="Ex.: Jeep Compass 2024, Corolla 2022, HB20 2023"
+              class="w-full rounded-xl bg-zinc-950/90 border border-white/15 focus:border-amber-400 focus:outline-none px-4 py-3 text-sm text-white placeholder-zinc-500 transition-colors"
+            />
+          </div>
+
+          <!-- 1. Tipo de Veículo -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-zinc-200 mb-2.5">
+              1. Tipo de Veículo <span class="text-amber-400 font-semibold normal-case">(confirme a carroceria)</span>
+            </span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" data-group="vehicle">
+              <button type="button" data-value="Hatch" data-custom="false" class="option-pill selected rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2.5 text-sm font-semibold text-zinc-300">
+                Hatch
+              </button>
+              <button type="button" data-value="Sedan" data-custom="false" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2.5 text-sm font-semibold text-zinc-300">
+                Sedan
+              </button>
+              <button type="button" data-value="SUV" data-custom="false" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2.5 text-sm font-semibold text-zinc-300">
+                SUV
+              </button>
+              <button type="button" data-value="Van / Kombi / Caminhão" data-custom="true" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2.5 text-xs sm:text-sm font-semibold text-zinc-300">
+                Van / Kombi / Caminhão
+              </button>
+            </div>
+            <p class="mt-2 text-[11px] text-zinc-400 leading-relaxed">
+              Confirme a carroceria (Hatch, Sedan, SUV ou Van/Kombi/Caminhão), pois alguns modelos têm o mesmo nome com ou sem porta-malas estendido (ex.: HB20 vs. HB20S, Onix vs. Onix Plus).
+            </p>
+            <p id="vehicleCustomAlert" class="hidden mt-2 rounded-xl bg-amber-500/10 border border-amber-400/30 px-3.5 py-2 text-xs text-amber-300">
+              Para <strong>Vans, Kombis e Caminhões</strong>, o orçamento é personalizado sob consulta. Envie sua configuração pelo WhatsApp para receber o valor exato.
+            </p>
+          </div>
+
+          <!-- 2. Tipo de Filme -->
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+              <span class="block text-xs font-bold uppercase tracking-wider text-zinc-300">
+                2. Tipo de Filme
+              </span>
+              <span class="text-[11px] text-zinc-400">
+                Selecione a combinação que você deseja.
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="filmMatrix">
+              <!-- Profissional (Tintado) -->
+              <div class="rounded-2xl border border-white/12 bg-zinc-950/80 p-3.5 flex flex-col justify-between gap-2.5">
+                <div>
+                  <h4 class="font-display text-sm font-bold text-white">Profissional <span class="font-sans text-xs font-normal text-zinc-400">(Tintado)</span></h4>
+                  <p class="text-[11px] text-zinc-400 mt-0.5">Garantia 1 ano • ~14% calor • UV básico</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-role="sides"
+                    data-film="Profissional (Tintado)"
+                    data-price="260"
+                    data-uv="Básico"
+                    data-heat="~14%"
+                    data-nanoceramic="false"
+                    class="option-pill film-choice rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
+                  >
+                    <span class="block text-[10px] uppercase tracking-wider text-zinc-400">Lat. + Traseiro</span>
+                    <span class="block text-xs font-bold text-white mt-0.5">R$ 260</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-role="windshield"
+                    data-film="Profissional (Tintado)"
+                    data-price="140"
+                    data-uv="Básico"
+                    data-heat="~14%"
+                    data-nanoceramic="false"
+                    class="option-pill film-choice rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
+                  >
+                    <span class="block text-[10px] uppercase tracking-wider text-zinc-400">+ Para-brisa</span>
+                    <span class="block text-xs font-bold text-white mt-0.5">R$ 140</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Carbon -->
+              <div class="rounded-2xl border border-white/12 bg-zinc-950/80 p-3.5 flex flex-col justify-between gap-2.5">
+                <div>
+                  <h4 class="font-display text-sm font-bold text-white">Carbon</h4>
+                  <p class="text-[11px] text-zinc-400 mt-0.5">Garantia 10 anos • ~14% calor • UV básico</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-role="sides"
+                    data-film="Carbon"
+                    data-price="400"
+                    data-uv="Básico"
+                    data-heat="~14%"
+                    data-nanoceramic="false"
+                    class="option-pill film-choice rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
+                  >
+                    <span class="block text-[10px] uppercase tracking-wider text-zinc-400">Lat. + Traseiro</span>
+                    <span class="block text-xs font-bold text-white mt-0.5">R$ 400</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-role="windshield"
+                    data-film="Carbon"
+                    data-price="250"
+                    data-uv="Básico"
+                    data-heat="~14%"
+                    data-nanoceramic="false"
+                    class="option-pill film-choice rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
+                  >
+                    <span class="block text-[10px] uppercase tracking-wider text-zinc-400">+ Para-brisa</span>
+                    <span class="block text-xs font-bold text-white mt-0.5">R$ 250</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Nano-Carbono -->
+              <div class="rounded-2xl border border-white/12 bg-zinc-950/80 p-3.5 flex flex-col justify-between gap-2.5">
+                <div>
+                  <h4 class="font-display text-sm font-bold text-white">Nano-Carbono</h4>
+                  <p class="text-[11px] text-zinc-400 mt-0.5">Garantia 15 anos • até 60% calor • 99% UV (laudo)</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-role="sides"
+                    data-film="Nano-Carbono"
+                    data-price="800"
+                    data-uv="99% (laudo)"
+                    data-heat="até 60%"
+                    data-nanoceramic="false"
+                    class="option-pill film-choice rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
+                  >
+                    <span class="block text-[10px] uppercase tracking-wider text-zinc-400">Lat. + Traseiro</span>
+                    <span class="block text-xs font-bold text-white mt-0.5">R$ 800</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-role="windshield"
+                    data-film="Nano-Carbono"
+                    data-price="300"
+                    data-uv="99% (laudo)"
+                    data-heat="até 60%"
+                    data-nanoceramic="false"
+                    class="option-pill film-choice rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
+                  >
+                    <span class="block text-[10px] uppercase tracking-wider text-zinc-400">+ Para-brisa</span>
+                    <span class="block text-xs font-bold text-white mt-0.5">R$ 300</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Nano-Cerâmica (Mais Procurada, sem "IR") -->
+              <div class="rounded-2xl border border-amber-400/40 bg-gradient-to-b from-amber-500/10 to-zinc-950/90 p-3.5 flex flex-col justify-between gap-2.5">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-display text-sm font-bold text-white">Nano-Cerâmica</h4>
+                    <span class="px-2 py-0.5 rounded bg-amber-500 text-zinc-950 text-[9px] font-bold uppercase tracking-wider">Mais Procurada</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-300 mt-0.5">Vitalícia • até 90% calor real • 99% UV (laudo) • G70</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-role="sides"
+                    data-film="Nano-Cerâmica"
+                    data-price="930"
+                    data-uv="99% (laudo)"
+                    data-heat="até 90% real"
+                    data-nanoceramic="true"
+                    class="option-pill film-choice selected rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
+                  >
+                    <span class="block text-[10px] uppercase tracking-wider text-zinc-300">Lat. + Traseiro</span>
+                    <span class="block text-xs font-bold text-amber-300 mt-0.5">R$ 930</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-role="windshield"
+                    data-film="Nano-Cerâmica"
+                    data-price="450"
+                    data-uv="99% (laudo)"
+                    data-heat="até 90% real"
+                    data-nanoceramic="true"
+                    class="option-pill film-choice rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
+                  >
+                    <span class="block text-[10px] uppercase tracking-wider text-zinc-300">+ Para-brisa</span>
+                    <span class="block text-xs font-bold text-amber-300 mt-0.5">R$ 450</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Película de Segurança (Opcional) -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2.5">
+              3. Película de Segurança <span class="text-zinc-500 font-normal normal-case">(Opcional — combinável ou avulsa)</span>
+            </span>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" data-group="security">
+              <button type="button" data-value="Nenhuma" data-price="0" class="option-pill selected rounded-xl border border-white/15 bg-zinc-950/80 px-2.5 py-2.5 text-center">
+                <span class="block text-xs font-bold text-white">Nenhuma</span>
+                <span class="block text-[10px] text-zinc-400 mt-0.5">R$ 0</span>
+              </button>
+              <button type="button" data-value="PS-4" data-price="650" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-2.5 py-2.5 text-center">
+                <span class="block text-xs font-bold text-white">PS-4</span>
+                <span class="block text-[10px] text-amber-400 mt-0.5">R$ 650</span>
+              </button>
+              <button type="button" data-value="PS-8" data-price="870" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-2.5 py-2.5 text-center">
+                <span class="block text-xs font-bold text-white">PS-8</span>
+                <span class="block text-[10px] text-amber-400 mt-0.5">R$ 870</span>
+              </button>
+              <button type="button" data-value="PS-12" data-price="1200" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-2.5 py-2.5 text-center">
+                <span class="block text-xs font-bold text-white">PS-12</span>
+                <span class="block text-[10px] text-amber-400 mt-0.5">R$ 1.200</span>
+              </button>
+              <button type="button" data-value="PS-16" data-price="1900" class="option-pill col-span-2 sm:col-span-1 rounded-xl border border-white/15 bg-zinc-950/80 px-2.5 py-2.5 text-center">
+                <span class="block text-xs font-bold text-white">PS-16</span>
+                <span class="block text-[10px] text-amber-400 mt-0.5">R$ 1.900</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Nível de Escurecimento / Transparência -->
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2.5">
+              4. Nível de Escurecimento / Transparência
+            </span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" data-group="shade">
+              <button type="button" data-value="G05 (Mais escura)" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2.5 text-center">
+                <span class="block font-display text-base font-bold text-white">G05</span>
+                <span class="block text-[11px] text-zinc-400">Máx. privacidade</span>
+              </button>
+              <button type="button" data-value="G20 (Intermediária)" class="option-pill selected rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2.5 text-center">
+                <span class="block font-display text-base font-bold text-white">G20</span>
+                <span class="block text-[11px] text-zinc-400">Equilíbrio ideal</span>
+              </button>
+              <button type="button" data-value="G35 (Suave)" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2.5 text-center">
+                <span class="block font-display text-base font-bold text-white">G35</span>
+                <span class="block text-[11px] text-zinc-400">Leve escurecimento</span>
+              </button>
+              <button id="shadeG70Btn" type="button" data-value="G70 (Transparente)" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-3 py-2.5 text-center">
+                <span class="block font-display text-base font-bold text-white">G70</span>
+                <span class="block text-[11px] text-zinc-400">Exclusivo Nano-Cerâmica</span>
+              </button>
+            </div>
+            <p id="g70Warning" class="hidden mt-2 text-[11px] text-amber-400/90">
+              *A tonalidade G70 transparente está disponível exclusivamente quando a linha Nano-Cerâmica é selecionada.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card de Resumo em Tempo Real -->
+        <div class="lg:col-span-5 rounded-3xl bg-gradient-to-b from-zinc-900 to-zinc-950 border border-amber-400/35 p-5 sm:p-6 shadow-2xl sticky top-6">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Orçamento em Tempo Real</span>
+              <h3 class="font-display text-2xl font-bold text-white mt-0.5">Resumo do Projeto</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+              General Films
+            </span>
+          </div>
+
+          <div class="mt-4 rounded-2xl bg-black/50 border border-white/10 p-4 space-y-2.5">
+            <div>
+              <span id="totalLabel" class="text-xs text-zinc-400">Valor total (sem desconto progressivo)</span>
+              <div id="priceEstimate" class="font-display text-3xl sm:text-4xl font-bold text-amber-400 mt-0.5">
+                R$ 883,50
+              </div>
+            </div>
+
+            <!-- Toggle Pix 5% -->
+            <label for="pixToggle" class="flex items-center justify-between gap-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30 px-3.5 py-2 cursor-pointer select-none">
+              <span class="flex items-center gap-2.5">
+                <input id="pixToggle" type="checkbox" checked class="w-4 h-4 accent-emerald-400 rounded" />
+                <span class="text-xs font-semibold text-emerald-300">5% de desconto no Pix</span>
+              </span>
+              <span id="pixPriceValue" class="font-display text-sm font-bold text-emerald-300">R$ 883,50</span>
+            </label>
+
+            <!-- Parcelamento -->
+            <div id="installmentBox" class="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2 text-xs text-zinc-300 flex items-center justify-between gap-2">
+              <span>Cartão de crédito:</span>
+              <strong id="installmentValue" class="text-white">até 10x de R$ 93,00 s/ juros</strong>
+            </div>
+          </div>
+
+          <dl class="mt-4 space-y-2 text-sm">
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-1.5">
+              <dt class="text-zinc-400">Cliente:</dt>
+              <dd id="summaryName" class="font-semibold text-white text-right">Não informado</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-1.5">
+              <dt class="text-zinc-400">Veículo e Ano:</dt>
+              <dd id="summaryVehicleModelYear" class="font-semibold text-white text-right">Não informado</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-1.5">
+              <dt class="text-zinc-400">Carroceria:</dt>
+              <dd id="summaryVehicle" class="font-semibold text-white text-right">Hatch</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-1.5">
+              <dt class="text-zinc-400">Lat. + Traseiro:</dt>
+              <dd id="summarySides" class="font-semibold text-white text-right">Nano-Cerâmica (R$ 930)</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-1.5">
+              <dt class="text-zinc-400">Para-brisa:</dt>
+              <dd id="summaryWindshield" class="font-semibold text-zinc-300 text-right">Não selecionado</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-1.5">
+              <dt class="text-zinc-400">Segurança:</dt>
+              <dd id="summarySecurity" class="font-semibold text-zinc-300 text-right">Nenhuma</dd>
+            </div>
+            <div class="flex justify-between gap-4 border-b border-white/5 pb-1.5">
+              <dt class="text-zinc-400">Tonalidade:</dt>
+              <dd id="summaryShade" class="font-semibold text-white text-right">G20 (Intermediária)</dd>
+            </div>
+          </dl>
+
+          <div class="mt-4 grid grid-cols-2 gap-2.5 text-center">
+            <div class="rounded-xl bg-white/5 border border-white/10 p-2.5">
+              <span class="block text-[11px] text-zinc-400">Proteção UV</span>
+              <span id="specUv" class="font-display text-base font-bold text-white">99% (laudo)</span>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 p-2.5">
+              <span class="block text-[11px] text-zinc-400">Retenção de Calor</span>
+              <span id="specIr" class="font-display text-base font-bold text-amber-400">até 90% real</span>
+            </div>
+          </div>
+
+          <a
+            id="whatsappQuoteBtn"
+            href="https://wa.me/5511975122886"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-4 w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-base shadow-lg shadow-amber-500/25 transition-all"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.86 11.86 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+            </svg>
+            Solicitar Orçamento no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. DEPOIMENTOS (#depoimentos)
+  ========================================================== -->
+  <section id="depoimentos" class="relative py-8 md:py-10 overflow-hidden border-t border-white/10 bg-[#0a0a0e]">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0e] via-[#0a0a0e]/95 to-[#0a0a0e] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl mb-4 sm:mb-6">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-amber-400">Clientes Satisfeitos</span>
+        <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          Quem instala com a General Films recomenda
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="rounded-2xl bg-zinc-900/85 border border-white/10 p-5">
+          <div class="text-amber-400 text-sm tracking-widest">★★★★★</div>
+          <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+            “Coloquei a Nano-Cerâmica G20 nas laterais e G70 no para-brisa do meu SUV. A diferença de temperatura dentro do carro no sol das 14h é absurda, e à noite continua super claro para dirigir.”
+          </p>
+          <div class="mt-4 pt-3 border-t border-white/10">
+            <span class="block font-bold text-white text-sm">Rodrigo Almeida</span>
+            <span class="block text-xs text-zinc-400">Jeep Compass • Nano-Cerâmica</span>
+          </div>
+        </article>
+
+        <article class="rounded-2xl bg-zinc-900/85 border border-white/10 p-5">
+          <div class="text-amber-400 text-sm tracking-widest">★★★★★</div>
+          <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+            “Acabamento impecável nas bordas dos vidros, sem nenhuma bolha ou sujeira. Atendimento rápido pelo WhatsApp e entregaram o carro no horário exato combinado.”
+          </p>
+          <div class="mt-4 pt-3 border-t border-white/10">
+            <span class="block font-bold text-white text-sm">Camila Ferreira</span>
+            <span class="block text-xs text-zinc-400">Honda Civic • Linha Carbon G20</span>
+          </div>
+        </article>
+
+        <article class="rounded-2xl bg-zinc-900/85 border border-white/10 p-5">
+          <div class="text-amber-400 text-sm tracking-widest">★★★★★</div>
+          <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+            “Coloquei Nano-Cerâmica com segurança PS-12 na minha BMW 320i e a diferença é absurda: o carro segura muito mais o calor e o vidro passa uma firmeza que dá tranquilidade na hora.”
+          </p>
+          <div class="mt-4 pt-3 border-t border-white/10">
+            <span class="block font-bold text-white text-sm">Rafael Mendes</span>
+            <span class="block text-xs text-zinc-400">BMW 320i • Nano-Cerâmica + Segurança PS-12</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-5">
+        <a
+          href="https://wa.me/5511975122886?text=Ol%C3%A1%2C%20General%20Films!%20Vi%20as%20avalia%C3%A7%C3%B5es%20e%20gostaria%20de%20agendar%20meu%20ve%C3%ADculo."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition-all"
+        >
+          Agendar Minha Instalação no WhatsApp
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé Final Centralizado (Único local com link do Instagram) -->
+  <footer class="relative py-8 md:py-10 overflow-hidden border-t border-white/10 bg-[#060608]">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#060608]/95 to-[#060608] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center">
+      <div class="flex justify-center">
+        <img
+          src="logo.webp"
+          alt="General Films"
+          class="h-24 sm:h-28 md:h-32 w-auto mx-auto max-w-[380px] object-contain rounded-xl mix-blend-lighten select-none"
+          onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='1_2.webp';}else{this.onerror=null;this.style.display='none';if(this.nextElementSibling){this.nextElementSibling.style.display='block';}}"
+        />
+        <!-- Fallback SVG inline nítido para a logomarca General Films no rodapé -->
+        <div style="display:none;" class="flex items-center justify-center py-1 select-none" aria-label="General Films">
+          <svg class="h-16 sm:h-20 w-auto" viewBox="0 0 380 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="6" width="66" height="66" rx="14" fill="#111115" stroke="#f59e0b" stroke-width="4"/>
+            <path d="M51 28H27V50H50V40H39" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="86" y="42" fill="#FFFFFF" font-family="Space Grotesk, Inter, sans-serif" font-size="34" font-weight="700" letter-spacing="2">GENERAL</text>
+            <text x="88" y="66" fill="#f59e0b" font-family="Inter, sans-serif" font-size="18" font-weight="800" letter-spacing="9">FILMS</text>
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="mt-3 font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
+        Pronto para elevar o conforto e a proteção do seu veículo?
+      </h2>
+
+      <p class="mt-2 max-w-2xl mx-auto text-sm text-zinc-300 leading-relaxed">
+        Fale agora com nossa equipe técnica pelo WhatsApp, tire suas dúvidas sobre as tonalidades G5, G20, G35 e G70 e garanta seu horário de instalação.
+      </p>
+
+      <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a
+          href="https://wa.me/5511975122886?text=Ol%C3%A1%2C%20General%20Films!%20Quero%20fazer%20um%20or%C3%A7amento%20e%20agendar%20a%20instala%C3%A7%C3%A3o%20de%20insulfilm."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm sm:text-base shadow-xl shadow-amber-500/25 transition-all"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.86 11.86 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+          </svg>
+          Chamar no WhatsApp Agora
+        </a>
+
+        <!-- Instagram Oficial (Exclusivo do rodapé) -->
+        <a
+          href="https://www.instagram.com/_generalfilms/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 hover:text-white font-semibold text-sm sm:text-base transition-all"
+        >
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center shadow-md shrink-0" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5"></rect>
+              <circle cx="12" cy="12" r="4.2"></circle>
+              <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
+          Acompanhe no Instagram @_generalfilms
+        </a>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-center text-center text-xs text-zinc-500">
+        <span>© 2026 General Films — Especialistas em Insulfilm Automotivo. Todos os direitos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 0. Modal / Lightbox da imagem única de recado (#recados)
+    (function initRecadoLightbox() {
+      const openBtn = document.getElementById('recadoOpenBtn');
+      const lightbox = document.getElementById('recadoLightbox');
+      const closeBtn = document.getElementById('recadoCloseBtn');
+      const thumbImg = document.getElementById('recadoThumbImg');
+      const modalImg = document.getElementById('recadoModalImg');
+
+      if (!openBtn || !lightbox || !closeBtn || !thumbImg || !modalImg) return;
+
+      function openLightbox() {
+        modalImg.src = thumbImg.currentSrc || thumbImg.src;
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      openBtn.addEventListener('click', openLightbox);
+      closeBtn.addEventListener('click', closeLightbox);
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      });
+    })();
+
+    // 1. Acionamento em cascata das 4 faixas comparativas (G5, G20, G35, G70)
+    (function initHeroTintStrips() {
+      const toggleBtn = document.getElementById('tintToggleBtn');
+      const stage = document.getElementById('tintStripsStage');
+      const actionTitle = document.getElementById('switchActionTitle');
+      const actionSub = document.getElementById('switchActionSub');
+      const ledUp = document.getElementById('ledUp');
+      const ledDown = document.getElementById('ledDown');
+      const arrowUpIcon = document.getElementById('arrowUpIcon');
+      const arrowDownIcon = document.getElementById('arrowDownIcon');
+      let isRaised = false;
+
+      if (!toggleBtn || !stage) return;
+
+      toggleBtn.addEventListener('click', () => {
+        isRaised = !isRaised;
+        stage.classList.toggle('is-raised', isRaised);
+        toggleBtn.classList.toggle('is-active', isRaised);
+        toggleBtn.setAttribute('aria-pressed', String(isRaised));
+
+        if (isRaised) {
+          actionTitle.textContent = 'Abaixar Películas';
+          actionSub.textContent = 'Toque para voltar ao carro original';
+          ledUp.className = 'w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b] transition-all duration-300';
+          ledDown.className = 'w-2 h-2 rounded-full bg-zinc-600 transition-all duration-300';
+          arrowUpIcon.classList.replace('text-zinc-500', 'text-amber-400');
+          arrowDownIcon.classList.replace('text-amber-400', 'text-zinc-500');
+        } else {
+          actionTitle.textContent = 'Subir Películas (G5 a G70)';
+          actionSub.textContent = 'Toque para comparar os 4 níveis';
+          ledUp.className = 'w-2 h-2 rounded-full bg-zinc-600 transition-all duration-300';
+          ledDown.className = 'w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b] transition-all duration-300';
+          arrowUpIcon.classList.replace('text-amber-400', 'text-zinc-500');
+          arrowDownIcon.classList.replace('text-zinc-500', 'text-amber-400');
+        }
+      });
+    })();
+
+    // 2. Suporte a toque nos cards de benefícios (mobile)
+    document.querySelectorAll('.benefit-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('is-open');
+      });
+    });
+
+    // 3. Calculadora de Orçamento Interativa -> WhatsApp
+    (function initQuoteCalculator() {
+      const state = {
+        name: '',
+        vehicleModelYear: '',
+        vehicle: 'Hatch',
+        isCustomVehicle: false,
+        sidesFilm: 'Nano-Cerâmica',
+        sidesPrice: 930,
+        sidesUv: '99% (laudo)',
+        sidesHeat: 'até 90% real',
+        sidesIsNanoCeramic: true,
+        windshieldFilm: null,
+        windshieldPrice: 0,
+        windshieldUv: 'Básico',
+        windshieldHeat: '~14%',
+        windshieldIsNanoCeramic: false,
+        security: 'Nenhuma',
+        securityPrice: 0,
+        shade: 'G20 (Intermediária)',
+        applyPix: true,
+      };
+
+      const nameInput = document.getElementById('clientName');
+      const vehicleModelYearInput = document.getElementById('vehicleModelYear');
+      const vehicleCustomAlert = document.getElementById('vehicleCustomAlert');
+      const shadeG70Btn = document.getElementById('shadeG70Btn');
+      const g70Warning = document.getElementById('g70Warning');
+      const pixToggle = document.getElementById('pixToggle');
+      const pixPriceValue = document.getElementById('pixPriceValue');
+      const installmentValue = document.getElementById('installmentValue');
+      const totalLabel = document.getElementById('totalLabel');
+
+      const priceEl = document.getElementById('priceEstimate');
+      const summaryName = document.getElementById('summaryName');
+      const summaryVehicleModelYear = document.getElementById('summaryVehicleModelYear');
+      const summaryVehicle = document.getElementById('summaryVehicle');
+      const summarySides = document.getElementById('summarySides');
+      const summaryWindshield = document.getElementById('summaryWindshield');
+      const summarySecurity = document.getElementById('summarySecurity');
+      const summaryShade = document.getElementById('summaryShade');
+      const specUv = document.getElementById('specUv');
+      const specIr = document.getElementById('specIr');
+      const waBtn = document.getElementById('whatsappQuoteBtn');
+
+      function formatBRL(val, showCents = false) {
+        return val.toLocaleString('pt-BR', {
+          style: 'currency',
+          currency: 'BRL',
+          minimumFractionDigits: showCents ? 2 : 0,
+          maximumFractionDigits: showCents ? 2 : 0,
+        });
+      }
+
+      function renderQuote() {
+        const hasNanoCeramic = state.sidesIsNanoCeramic || state.windshieldIsNanoCeramic;
+
+        shadeG70Btn.disabled = !hasNanoCeramic;
+        g70Warning.classList.toggle('hidden', hasNanoCeramic);
+        if (!hasNanoCeramic && state.shade.startsWith('G70')) {
+          state.shade = 'G20 (Intermediária)';
+          document.querySelectorAll('[data-group="shade"] .option-pill').forEach((b) => {
+            b.classList.toggle('selected', b.dataset.value === state.shade);
+          });
+        }
+
+        vehicleCustomAlert.classList.toggle('hidden', !state.isCustomVehicle);
+
+        const total = state.sidesPrice + state.windshieldPrice + state.securityPrice;
+        const pixTotal = total * 0.95;
+
+        let installments = 5;
+        let installmentText = total > 0 ? `até 5x de ${formatBRL(total / 5, true)} s/ juros` : 'Selecione um serviço';
+        if (total > 650) {
+          installments = 10;
+          installmentText = `até 10x de ${formatBRL(total / 10, true)} s/ juros`;
+        } else if (total > 400 && total <= 650) {
+          installments = 5;
+          installmentText = `até 5x de ${formatBRL(total / 5, true)} s/ juros`;
+        }
+
+        let displayUv = 'Básico';
+        let displayHeat = 'Segurança';
+        if (state.sidesFilm) {
+          displayUv = state.sidesUv;
+          displayHeat = state.sidesHeat;
+        } else if (state.windshieldFilm) {
+          displayUv = state.windshieldUv;
+          displayHeat = state.windshieldHeat;
+        } else if (state.securityPrice === 0) {
+          displayUv = '—';
+          displayHeat = '—';
+        }
+
+        if (state.isCustomVehicle) {
+          totalLabel.textContent = 'Referência base (sujeito a orçamento personalizado)';
+          priceEl.textContent = 'Sob consulta';
+        } else if (total === 0) {
+          totalLabel.textContent = 'Selecione ao menos uma película acima';
+          priceEl.textContent = 'R$ 0';
+        } else if (state.applyPix) {
+          totalLabel.textContent = `À vista no Pix (5% OFF de ${formatBRL(total)})`;
+          priceEl.textContent = formatBRL(pixTotal, true);
+        } else {
+          totalLabel.textContent = 'Valor total (sem desconto progressivo)';
+          priceEl.textContent = formatBRL(total);
+        }
+
+        pixPriceValue.textContent = state.isCustomVehicle ? 'Sob consulta' : formatBRL(pixTotal, true);
+        installmentValue.textContent = state.isCustomVehicle ? 'Sob consulta' : installmentText;
+
+        summaryName.textContent = state.name.trim() ? state.name.trim() : 'Não informado';
+        summaryVehicleModelYear.textContent = state.vehicleModelYear.trim() ? state.vehicleModelYear.trim() : 'Não informado';
+        summaryVehicle.textContent = state.vehicle;
+        summarySides.textContent = state.sidesFilm
+          ? `${state.sidesFilm} (${formatBRL(state.sidesPrice)})`
+          : 'Não selecionado';
+        summaryWindshield.textContent = state.windshieldFilm
+          ? `${state.windshieldFilm} (${formatBRL(state.windshieldPrice)})`
+          : 'Não selecionado';
+        summarySecurity.textContent = state.securityPrice > 0
+          ? `${state.security} (${formatBRL(state.securityPrice)})`
+          : 'Nenhuma';
+        summaryShade.textContent = state.shade;
+        specUv.textContent = displayUv;
+        specIr.textContent = displayHeat;
+
+        const greeting = state.name.trim()
+          ? `Olá, General Films! Meu nome é *${state.name.trim()}* e gostaria de solicitar um orçamento de insulfilm:`
+          : `Olá, General Films! Gostaria de solicitar um orçamento de insulfilm:`;
+
+        const lines = [
+          greeting,
+          '',
+          `• *Cliente:* ${state.name.trim() || 'Não informado'}`,
+          `• *Veículo e Ano:* ${state.vehicleModelYear.trim() || 'Não informado'}`,
+          `• *Carroceria:* ${state.vehicle}`,
+          `• *Filme (Laterais + Traseiro):* ${state.sidesFilm ? `${state.sidesFilm} (${formatBRL(state.sidesPrice)})` : 'Não selecionado'}`,
+        ];
+
+        if (state.windshieldFilm) {
+          lines.push(`• *Para-brisa:* ${state.windshieldFilm} (${formatBRL(state.windshieldPrice)})`);
+        }
+
+        if (state.securityPrice > 0) {
+          lines.push(`• *Película de Segurança:* ${state.security} (${formatBRL(state.securityPrice)})`);
+        }
+
+        lines.push(`• *Nível de Escurecimento / Transparência:* ${state.shade}`);
+
+        if (state.isCustomVehicle) {
+          lines.push(`• *Valor:* Orçamento personalizado sob consulta (Van/Kombi/Caminhão)`);
+        } else {
+          lines.push(`• *Valor Total:* ${formatBRL(total)}`);
+          if (total > 0) {
+            lines.push(`• *Pix (5% OFF):* ${formatBRL(pixTotal, true)}`);
+            lines.push(`• *Cartão:* até ${installments}x de ${formatBRL(total / installments, true)} sem juros`);
+          }
+        }
+
+        lines.push('');
+        lines.push('Podem confirmar a disponibilidade para agendamento?');
+
+        waBtn.href = `https://wa.me/5511975122886?text=${encodeURIComponent(lines.join('\n'))}`;
+      }
+
+      nameInput.addEventListener('input', (e) => {
+        state.name = e.target.value;
+        renderQuote();
+      });
+
+      vehicleModelYearInput.addEventListener('input', (e) => {
+        state.vehicleModelYear = e.target.value;
+        renderQuote();
+      });
+
+      pixToggle.addEventListener('change', (e) => {
+        state.applyPix = e.target.checked;
+        renderQuote();
+      });
+
+      document.querySelectorAll('.film-choice').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const role = btn.dataset.role;
+          const wasSelected = btn.classList.contains('selected');
+
+          document.querySelectorAll(`.film-choice[data-role="${role}"]`).forEach((b) => {
+            b.classList.remove('selected');
+          });
+
+          if (role === 'sides') {
+            if (wasSelected) {
+              state.sidesFilm = null;
+              state.sidesPrice = 0;
+              state.sidesUv = 'Básico';
+              state.sidesHeat = '~14%';
+              state.sidesIsNanoCeramic = false;
+            } else {
+              btn.classList.add('selected');
+              state.sidesFilm = btn.dataset.film;
+              state.sidesPrice = parseFloat(btn.dataset.price || '0');
+              state.sidesUv = btn.dataset.uv || 'Básico';
+              state.sidesHeat = btn.dataset.heat || '~14%';
+              state.sidesIsNanoCeramic = btn.dataset.nanoceramic === 'true';
+            }
+          } else if (role === 'windshield') {
+            if (wasSelected) {
+              state.windshieldFilm = null;
+              state.windshieldPrice = 0;
+              state.windshieldUv = 'Básico';
+              state.windshieldHeat = '~14%';
+              state.windshieldIsNanoCeramic = false;
+            } else {
+              btn.classList.add('selected');
+              state.windshieldFilm = btn.dataset.film;
+              state.windshieldPrice = parseFloat(btn.dataset.price || '0');
+              state.windshieldUv = btn.dataset.uv || 'Básico';
+              state.windshieldHeat = btn.dataset.heat || '~14%';
+              state.windshieldIsNanoCeramic = btn.dataset.nanoceramic === 'true';
+            }
+          }
+
+          renderQuote();
+        });
+      });
+
+      document.querySelectorAll('[data-group]').forEach((groupEl) => {
+        const groupName = groupEl.dataset.group;
+        groupEl.querySelectorAll('.option-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+
+            groupEl.querySelectorAll('.option-pill').forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            if (groupName === 'vehicle') {
+              state.vehicle = btn.dataset.value;
+              state.isCustomVehicle = btn.dataset.custom === 'true';
+            } else if (groupName === 'security') {
+              state.security = btn.dataset.value;
+              state.securityPrice = parseFloat(btn.dataset.price || '0');
+            } else if (groupName === 'shade') {
+              state.shade = btn.dataset.value;
+            }
+
+            renderQuote();
+          });
+        });
+      });
+
+      renderQuote();
+    })();
+
+    // 4. Atalho do Catálogo Técnico -> Pré-seleciona película e rola suavemente até #calculadora
+    window.selecionarDoCatalogo = function (opcao) {
+      const calcSection = document.getElementById('calculadora');
+      if (calcSection) {
+        calcSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      const mapaFilmes = {
+        profissional: 'Profissional (Tintado)',
+        carbon: 'Carbon',
+        nanocarbono: 'Nano-Carbono',
+        nanoceramica: 'Nano-Cerâmica',
+      };
+
+      let targetEl = null;
+
+      if (mapaFilmes[opcao]) {
+        const targetBtn = document.querySelector(`.film-choice[data-role="sides"][data-film="${mapaFilmes[opcao]}"]`);
+        if (targetBtn) {
+          if (!targetBtn.classList.contains('selected')) {
+            targetBtn.click();
+          }
+          targetEl = targetBtn;
+        }
+      } else if (opcao === 'ps8') {
+        const targetBtn = document.querySelector('[data-group="security"] .option-pill[data-value="PS-8"]');
+        if (targetBtn) {
+          targetBtn.click();
+          targetEl = targetBtn;
+        }
+      }
+
+      if (targetEl) {
+        targetEl.classList.add('ring-2', 'ring-amber-300', 'ring-offset-2', 'ring-offset-zinc-950');
+        setTimeout(() => {
+          targetEl.classList.remove('ring-2', 'ring-amber-300', 'ring-offset-2', 'ring-offset-zinc-950');
+        }, 1600);
+      }
+
+      return false;
+    };
+  </script>
+</body>
+</html>
