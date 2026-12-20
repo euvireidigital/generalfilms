@@ -272,12 +272,19 @@
       overflow: hidden;
     }
 
-    .benefit-card:hover .benefit-reveal,
-    .benefit-card:focus-within .benefit-reveal,
     .benefit-card.is-open .benefit-reveal {
       grid-template-rows: 1fr;
       opacity: 1;
       margin-top: 0.7rem;
+    }
+
+    .benefit-card .benefit-arrow {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .benefit-card.is-open .benefit-arrow {
+      transform: rotate(180deg);
     }
 
     .option-pill {
@@ -758,7 +765,7 @@
           </div>
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-display text-lg font-bold text-white">Conforto Térmico Real</h3>
-            <span class="text-xs text-amber-400/80 group-hover:rotate-180 transition-transform">▾</span>
+            <span class="benefit-arrow text-2xl font-bold leading-none text-amber-400">▾</span>
           </div>
           <div class="benefit-reveal">
             <div class="benefit-reveal-inner">
@@ -778,7 +785,7 @@
           </div>
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-display text-lg font-bold text-white">Bloqueio UV 99%</h3>
-            <span class="text-xs text-amber-400/80 group-hover:rotate-180 transition-transform">▾</span>
+            <span class="benefit-arrow text-2xl font-bold leading-none text-amber-400">▾</span>
           </div>
           <div class="benefit-reveal">
             <div class="benefit-reveal-inner">
@@ -799,7 +806,7 @@
           </div>
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-display text-lg font-bold text-white">Privacidade &amp; Visibilidade</h3>
-            <span class="text-xs text-amber-400/80 group-hover:rotate-180 transition-transform">▾</span>
+            <span class="benefit-arrow text-2xl font-bold leading-none text-amber-400">▾</span>
           </div>
           <div class="benefit-reveal">
             <div class="benefit-reveal-inner">
@@ -819,7 +826,7 @@
           </div>
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-display text-lg font-bold text-white">Segurança Antivandalismo</h3>
-            <span class="text-xs text-amber-400/80 group-hover:rotate-180 transition-transform">▾</span>
+            <span class="benefit-arrow text-2xl font-bold leading-none text-amber-400">▾</span>
           </div>
           <div class="benefit-reveal">
             <div class="benefit-reveal-inner">
@@ -1619,10 +1626,15 @@
       });
     })();
 
-    // 2. Suporte a toque nos cards de benefícios (mobile)
-    document.querySelectorAll('.benefit-card').forEach((card) => {
+    // 2. Suporte a toque nos cards de benefícios (mobile) — comportamento de acordeão
+    const benefitCards = document.querySelectorAll('.benefit-card');
+    benefitCards.forEach((card) => {
       card.addEventListener('click', () => {
-        card.classList.toggle('is-open');
+        const isAlreadyOpen = card.classList.contains('is-open');
+        benefitCards.forEach((c) => c.classList.remove('is-open'));
+        if (!isAlreadyOpen) {
+          card.classList.add('is-open');
+        }
       });
     });
 
@@ -2144,9 +2156,9 @@
         },
         { capture: true }
       );
-
-      // 2. Avalia o clique na ordem: Tipo de Filme -> Película de Segurança -> Catálogo/Selo
+      // 2. Avalia o clique na ordem: Tipo de Filme -> Película de Segurança (somente cliques diretos do usuário na calculadora)
       function dispararSePermitido(event) {
+        if (!event.isTrusted) return;
         const target = event.target;
         if (!target || typeof target.closest !== 'function') return;
 
@@ -2190,12 +2202,6 @@
           const ps8Btn = document.querySelector('[data-group="security"] .option-pill[data-value="PS-8"]');
           if (ps8Btn) ps8JaExplodiuNoCiclo.set(ps8Btn, false);
           return;
-        }
-
-        // 3º: Catálogo (#entenda-peliculas) — atalhos de Nano-Cerâmica ou PS-8
-        const catalogTrigger = target.closest('#entenda-peliculas [onclick*="nanoceramica"], #entenda-peliculas [onclick*="ps8"]');
-        if (catalogTrigger) {
-          dispararNaPosicao(event, catalogTrigger);
         }
       }
 
