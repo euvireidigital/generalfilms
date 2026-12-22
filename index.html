@@ -200,12 +200,111 @@
     }
 
     /* Interruptor de comando no canto inferior direito */
+    @keyframes switchPanelGlow {
+      0%, 100% {
+        border-color: rgba(251, 191, 36, 0.72);
+        box-shadow:
+          0 20px 50px rgba(0, 0, 0, 0.75),
+          0 0 22px rgba(245, 158, 11, 0.34),
+          0 0 42px rgba(245, 158, 11, 0.14),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      }
+      50% {
+        border-color: rgba(253, 224, 71, 0.98);
+        box-shadow:
+          0 20px 54px rgba(0, 0, 0, 0.78),
+          0 0 34px rgba(245, 158, 11, 0.62),
+          0 0 64px rgba(251, 191, 36, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      }
+    }
+
+    @keyframes switchShimmer {
+      0% {
+        transform: translateX(-140%) skewX(-22deg);
+      }
+      55%, 100% {
+        transform: translateX(260%) skewX(-22deg);
+      }
+    }
+
+    @keyframes switchArrowBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-2.5px);
+      }
+    }
+
     .window-switch-panel {
-      background: linear-gradient(145deg, rgba(16, 17, 22, 0.92), rgba(8, 9, 12, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        135deg,
+        rgba(245, 158, 11, 0.26) 0%,
+        rgba(38, 28, 14, 0.9) 48%,
+        rgba(18, 16, 14, 0.94) 100%
+      );
+      border: 2px solid rgba(251, 191, 36, 0.85);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        0 0 26px rgba(245, 158, 11, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      animation: switchPanelGlow 2.4s ease-in-out infinite;
+    }
+
+    .window-switch-panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(254, 243, 199, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      transform: translateX(-140%) skewX(-22deg);
+      animation: switchShimmer 3s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .window-switch-panel > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .window-switch-panel:hover {
+      animation: none;
+      transform: translateY(-3px) scale(1.03);
+      border-color: rgba(254, 240, 138, 1);
+      background: linear-gradient(
+        135deg,
+        rgba(245, 158, 11, 0.38) 0%,
+        rgba(46, 33, 14, 0.92) 52%,
+        rgba(20, 18, 15, 0.96) 100%
+      );
+      box-shadow:
+        0 26px 58px rgba(0, 0, 0, 0.8),
+        0 0 42px rgba(251, 191, 36, 0.68),
+        0 0 72px rgba(245, 158, 11, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    #switchActionSub {
+      color: #fef08a;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .window-switch-panel:hover #switchActionSub {
+      color: #ffffff;
     }
 
     .window-rocker-btn {
@@ -213,18 +312,34 @@
       width: 54px;
       height: 76px;
       border-radius: 14px;
-      background: linear-gradient(180deg, #27272f 0%, #141418 52%, #1e1e25 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(180deg, #4b3d26 0%, #241e15 52%, #3a2e1d 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.82);
       box-shadow:
         0 8px 18px rgba(0, 0, 0, 0.65),
-        inset 0 2px 3px rgba(255, 255, 255, 0.12),
-        inset 0 -3px 5px rgba(0, 0, 0, 0.8);
+        0 0 18px rgba(245, 158, 11, 0.34),
+        inset 0 2px 4px rgba(254, 243, 199, 0.26),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.78);
       transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       cursor: pointer;
     }
 
+    #arrowUpIcon,
+    #arrowDownIcon {
+      animation: switchArrowBounce 1.6s ease-in-out infinite;
+    }
+
+    #arrowDownIcon {
+      animation-delay: 0.25s;
+    }
+
+    .window-switch-panel:hover .window-rocker-btn,
     .window-rocker-btn:hover {
-      border-color: rgba(245, 158, 11, 0.65);
+      border-color: rgba(254, 240, 138, 1);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(251, 191, 36, 0.58),
+        inset 0 2px 4px rgba(255, 255, 255, 0.32),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.78);
     }
 
     .window-rocker-btn:active {
@@ -232,10 +347,10 @@
     }
 
     .window-rocker-btn.is-active {
-      border-color: rgba(245, 158, 11, 0.85);
+      border-color: rgba(251, 191, 36, 0.95);
       box-shadow:
-        0 0 22px rgba(245, 158, 11, 0.26),
-        inset 0 2px 4px rgba(245, 158, 11, 0.25),
+        0 0 28px rgba(245, 158, 11, 0.44),
+        inset 0 2px 4px rgba(245, 158, 11, 0.35),
         inset 0 -2px 4px rgba(0, 0, 0, 0.85);
     }
 
@@ -622,7 +737,7 @@
           Proteção térmica, privacidade e estética impecável no seu carro.
         </h1>
         <p class="text-[11px] sm:text-sm text-zinc-200 leading-snug max-w-2xl">
-          Películas de controle solar, Nano-Cerâmica e antivandalismo com acabamento de fábrica e bloqueio UV de até 99% (com laudo).
+          Películas de controle solar, Nano-Cerâmica e antivandalismo com acabamento de fábrica e bloqueio UV de até 99%.
         </p>
       </div>
     </div>
@@ -781,7 +896,7 @@
           <div class="benefit-reveal">
             <div class="benefit-reveal-inner">
               <p class="text-sm text-zinc-300 leading-relaxed pt-1 border-t border-white/10">
-                Retenção de calor de até <strong class="text-amber-300">90% real</strong> na linha Nano-Cerâmica e até <strong class="text-white">60%</strong> no Nano-Carbono, reduzindo drasticamente o calor interno e aliviando o esforço do ar-condicionado.
+                Bloqueio de <strong class="text-amber-300">99%</strong> para Nano-Carbono e Nano-Cerâmica, protegendo a pele e o interior do carro. Proteção UV básica para as linhas Profissional e Carbon.
               </p>
             </div>
           </div>
@@ -946,7 +1061,7 @@
             <ul class="mt-3 space-y-1 text-xs text-zinc-300">
               <li>• Garantia: <strong class="text-white">15 anos</strong></li>
               <li>• Calor: <strong class="text-white">até 60%</strong></li>
-              <li>• UV: <strong class="text-white">99% (com laudo)</strong></li>
+              <li>• UV: <strong class="text-white">99%</strong></li>
             </ul>
             <div class="mt-3 pt-2.5 border-t border-white/10 text-xs text-zinc-400">
               Disponível para <strong class="text-zinc-200">Lat. + traseiro</strong> e <strong class="text-zinc-200">Para-brisa</strong>.
@@ -976,7 +1091,7 @@
             <ul class="mt-3 space-y-1 text-xs text-zinc-100">
               <li>• Garantia: <strong class="text-amber-300">Vitalícia</strong></li>
               <li>• Calor: <strong class="text-white">até 90% real</strong> (95–98% lab.)</li>
-              <li>• UV: <strong class="text-white">99% (com laudo)</strong></li>
+              <li>• UV: <strong class="text-white">99%</strong></li>
               <li>• Suporte a <strong class="text-white">G70 transparente</strong></li>
             </ul>
             <div class="mt-3 pt-2.5 border-t border-amber-400/25 text-xs text-zinc-300">
@@ -1005,18 +1120,18 @@
                 <span class="block text-zinc-200 font-semibold">PS-4</span>
                 <span class="block text-[11px] text-zinc-400 mt-0.5">Proteção básica.</span>
               </div>
-              <div class="px-2.5 py-2 rounded-lg bg-amber-500/15 border border-amber-400/50 shadow-[0_0_16px_rgba(245,158,11,0.16)]">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-amber-300 font-bold">PS-8</span>
-                  <span class="px-2 py-0.5 rounded-full bg-amber-400 text-zinc-950 text-[9px] font-extrabold uppercase tracking-wider whitespace-nowrap">★ Mais procurada</span>
-                </div>
-                <p class="text-[11px] text-zinc-200 leading-snug mt-1">
+              <div class="px-2 py-1.5 rounded-lg bg-white/[0.02]">
+                <span class="block text-zinc-200 font-semibold">PS-8</span>
+                <p class="text-[11px] text-zinc-400 leading-snug mt-0.5">
                   Protege quem você ama — inclusive crianças no banco de trás — e dificulta arrombamentos para preservar seus pertences.
                 </p>
               </div>
-              <div class="px-2 py-1.5 rounded-lg bg-white/[0.02]">
-                <span class="block text-zinc-200 font-semibold">PS-12</span>
-                <span class="block text-[11px] text-zinc-400 mt-0.5">Maior resistência para quem para na rua.</span>
+              <div class="px-2.5 py-2 rounded-lg bg-amber-500/15 border border-amber-400/50 shadow-[0_0_16px_rgba(245,158,11,0.16)]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-amber-300 font-bold">PS-12</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-400 text-zinc-950 text-[9px] font-extrabold uppercase tracking-wider whitespace-nowrap">★ Mais procurada</span>
+                </div>
+                <span class="block text-[11px] text-zinc-200 mt-1">Maior resistência para quem para na rua.</span>
               </div>
               <div class="px-2 py-1.5 rounded-lg bg-white/[0.02]">
                 <span class="block text-zinc-200 font-semibold">PS-16</span>
@@ -1027,7 +1142,7 @@
           </div>
           <a
             href="#calculadora"
-            onclick="return selecionarDoCatalogo('ps8')"
+            onclick="return selecionarDoCatalogo('ps12')"
             class="mt-4 w-full inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-zinc-950 text-white font-semibold text-xs transition-colors"
           >
             Cotar Segurança
@@ -1203,7 +1318,7 @@
               <div class="rounded-2xl border border-white/12 bg-zinc-950/80 p-3.5 flex flex-col justify-between gap-2.5">
                 <div>
                   <h4 class="font-display text-sm font-bold text-white">Nano-Carbono</h4>
-                  <p class="text-[11px] text-zinc-400 mt-0.5">Garantia 15 anos • até 60% calor • 99% UV (laudo)</p>
+                  <p class="text-[11px] text-zinc-400 mt-0.5">Garantia 15 anos • até 60% calor • 99% UV</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <button
@@ -1211,7 +1326,7 @@
                     data-role="sides"
                     data-film="Nano-Carbono"
                     data-price="800"
-                    data-uv="99% (laudo)"
+                    data-uv="99%"
                     data-heat="até 60%"
                     data-nanoceramic="false"
                     class="option-pill film-choice rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
@@ -1224,7 +1339,7 @@
                     data-role="windshield"
                     data-film="Nano-Carbono"
                     data-price="300"
-                    data-uv="99% (laudo)"
+                    data-uv="99%"
                     data-heat="até 60%"
                     data-nanoceramic="false"
                     class="option-pill film-choice rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
@@ -1242,7 +1357,7 @@
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-amber-500 text-[10px] font-extrabold uppercase tracking-wider shadow-sm" style="background-color:#f59e0b !important;color:#000000 !important;">★ Mais procurada</span>
                     <h4 class="font-display text-sm font-bold" style="color:#111827 !important;">Nano-Cerâmica</h4>
                   </div>
-                  <p class="text-[11px] text-zinc-300 mt-0.5">Vitalícia • até 90% calor real • 99% UV (laudo) • G70</p>
+                  <p class="text-[11px] text-zinc-300 mt-0.5">Vitalícia • até 90% calor real • 99% UV • G70</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <button
@@ -1250,7 +1365,7 @@
                     data-role="sides"
                     data-film="Nano-Cerâmica"
                     data-price="930"
-                    data-uv="99% (laudo)"
+                    data-uv="99%"
                     data-heat="até 90% real"
                     data-nanoceramic="true"
                     class="option-pill film-choice selected rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
@@ -1263,7 +1378,7 @@
                     data-role="windshield"
                     data-film="Nano-Cerâmica"
                     data-price="450"
-                    data-uv="99% (laudo)"
+                    data-uv="99%"
                     data-heat="até 90% real"
                     data-nanoceramic="true"
                     class="option-pill film-choice rounded-xl border border-white/15 bg-zinc-900/90 px-2.5 py-2 text-left"
@@ -1290,12 +1405,12 @@
                 <span class="block text-xs font-bold text-white">PS-4</span>
                 <span class="block text-[10px] text-amber-400 mt-0.5">R$ 650</span>
               </button>
-              <button type="button" data-value="PS-8" data-price="870" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-2.5 py-2.5 text-center flex flex-col items-center justify-center gap-1">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-500 text-[9px] font-extrabold uppercase tracking-wider shadow-sm whitespace-nowrap" style="background-color:#f59e0b !important;color:#000000 !important;">★ Mais procurada</span>
+              <button type="button" data-value="PS-8" data-price="870" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-2.5 py-2.5 text-center">
                 <span class="block text-xs font-bold text-white">PS-8</span>
                 <span class="block text-[10px] text-amber-400 mt-0.5">R$ 870</span>
               </button>
-              <button type="button" data-value="PS-12" data-price="1200" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-2.5 py-2.5 text-center">
+              <button type="button" data-value="PS-12" data-price="1200" class="option-pill rounded-xl border border-white/15 bg-zinc-950/80 px-2.5 py-2.5 text-center flex flex-col items-center justify-center gap-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-500 text-[9px] font-extrabold uppercase tracking-wider shadow-sm whitespace-nowrap" style="background-color:#f59e0b !important;color:#000000 !important;">★ Mais procurada</span>
                 <span class="block text-xs font-bold text-white">PS-12</span>
                 <span class="block text-[10px] text-amber-400 mt-0.5">R$ 1.200</span>
               </button>
@@ -1405,7 +1520,7 @@
           <div class="mt-4 grid grid-cols-2 gap-2.5 text-center">
             <div class="rounded-xl bg-white/5 border border-white/10 p-2.5">
               <span class="block text-[11px] text-zinc-400">Proteção UV</span>
-              <span id="specUv" class="font-display text-base font-bold text-white">99% (laudo)</span>
+              <span id="specUv" class="font-display text-base font-bold text-white">99%</span>
             </div>
             <div class="rounded-xl bg-white/5 border border-white/10 p-2.5">
               <span class="block text-[11px] text-zinc-400">Retenção de Calor</span>
@@ -1517,7 +1632,7 @@
       </div>
 
       <h2 class="mt-3 font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">
-        Pronto para elevar o conforto e a proteção do seu veículo?
+        Descubra por que somos a loja mais procurada em Mogi das Cruzes.
       </h2>
 
       <p class="mt-2 max-w-2xl mx-auto text-sm text-zinc-300 leading-relaxed">
@@ -1694,7 +1809,7 @@
         isCustomVehicle: false,
         sidesFilm: 'Nano-Cerâmica',
         sidesPrice: 930,
-        sidesUv: '99% (laudo)',
+        sidesUv: '99%',
         sidesHeat: 'até 90% real',
         sidesIsNanoCeramic: true,
         windshieldFilm: null,
@@ -1962,8 +2077,8 @@
           }
           targetEl = targetBtn;
         }
-      } else if (opcao === 'ps8') {
-        const targetBtn = document.querySelector('[data-group="security"] .option-pill[data-value="PS-8"]');
+      } else if (opcao === 'ps12') {
+        const targetBtn = document.querySelector('[data-group="security"] .option-pill[data-value="PS-12"]');
         if (targetBtn) {
           targetBtn.click();
           targetEl = targetBtn;
@@ -2177,7 +2292,7 @@
 
       // Controle de estado para só explodir na transição de não selecionado -> selecionado
       const estavaSelecionado = new WeakMap();
-      const ps8JaExplodiuNoCiclo = new WeakMap();
+      const ps12JaExplodiuNoCiclo = new WeakMap();
 
       function estaSelecionado(el) {
         return Boolean(el && el.classList && el.classList.contains('selected'));
@@ -2196,9 +2311,9 @@
             return;
           }
 
-          const ps8Btn = target.closest('[data-group="security"] .option-pill[data-value="PS-8"]');
-          if (ps8Btn) {
-            estavaSelecionado.set(ps8Btn, estaSelecionado(ps8Btn));
+          const ps12Btn = target.closest('[data-group="security"] .option-pill[data-value="PS-12"]');
+          if (ps12Btn) {
+            estavaSelecionado.set(ps12Btn, estaSelecionado(ps12Btn));
           }
         },
         { capture: true }
@@ -2223,31 +2338,31 @@
           return;
         }
 
-        // 2º: Calculadora — PS-8 (Película de Segurança)
-        const ps8CalcBtn = target.closest('[data-group="security"] .option-pill[data-value="PS-8"]');
-        if (ps8CalcBtn) {
-          const antes = estavaSelecionado.get(ps8CalcBtn) ?? false;
+        // 2º: Calculadora — PS-12 (Película de Segurança)
+        const ps12CalcBtn = target.closest('[data-group="security"] .option-pill[data-value="PS-12"]');
+        if (ps12CalcBtn) {
+          const antes = estavaSelecionado.get(ps12CalcBtn) ?? false;
           requestAnimationFrame(() => {
-            const agora = estaSelecionado(ps8CalcBtn);
+            const agora = estaSelecionado(ps12CalcBtn);
             if (!agora) {
               // Se desmarcou, libera para explodir no próximo ciclo
-              ps8JaExplodiuNoCiclo.set(ps8CalcBtn, false);
+              ps12JaExplodiuNoCiclo.set(ps12CalcBtn, false);
               return;
             }
             // Só explode na primeira ativação do ciclo
-            if (!antes && !ps8JaExplodiuNoCiclo.get(ps8CalcBtn)) {
-              ps8JaExplodiuNoCiclo.set(ps8CalcBtn, true);
-              dispararNaPosicao(event, ps8CalcBtn);
+            if (!antes && !ps12JaExplodiuNoCiclo.get(ps12CalcBtn)) {
+              ps12JaExplodiuNoCiclo.set(ps12CalcBtn, true);
+              dispararNaPosicao(event, ps12CalcBtn);
             }
           });
           return;
         }
 
-        // Se o usuário selecionou outra película de segurança (Nenhuma, PS-4, PS-12, PS-16), reseta o ciclo do PS-8
+        // Se o usuário selecionou outra película de segurança (Nenhuma, PS-4, PS-8, PS-16), reseta o ciclo do PS-12
         const outroSegBtn = target.closest('[data-group="security"] .option-pill');
-        if (outroSegBtn && outroSegBtn.dataset.value !== 'PS-8') {
-          const ps8Btn = document.querySelector('[data-group="security"] .option-pill[data-value="PS-8"]');
-          if (ps8Btn) ps8JaExplodiuNoCiclo.set(ps8Btn, false);
+        if (outroSegBtn && outroSegBtn.dataset.value !== 'PS-12') {
+          const ps12Btn = document.querySelector('[data-group="security"] .option-pill[data-value="PS-12"]');
+          if (ps12Btn) ps12JaExplodiuNoCiclo.set(ps12Btn, false);
           return;
         }
       }
